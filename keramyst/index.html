@@ -21,7 +21,7 @@
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoWash", "name": "Керамист", "telephone": "+380954868855", "address": {"@type": "PostalAddress", "streetAddress": "Запорожье, бульвар Винтера, 7б", "addressLocality": "Запоріжжя", "addressCountry": "UA"}, "image": "https://k1s1l.github.io/demo/keramyst/img/og.jpg", "url": "https://k1s1l.github.io/demo/keramyst/", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": 10}}</script>
 <style>
-/* Layout: auto profile — headline and real catalogue data first, reviews as proof */
+/* Layout: auto profile, pro version — niche tool first, then services, proof and contacts */
 :root{--bg:#f4f4f5;--surface:#ffffff;--field:#f4f4f5;--ink:#18181b;--ink-2:#3f3f46;--muted:#64646d;--line:#e0e0e4;--accent:#ea580c;--accent-ink:#ffffff;--accent-text:#c2410c;--accent-on-dark:#fdba74;--dark:#18181b;--on-dark:#ffffff;--on-dark-muted:#b4b4bb;--header-bg:rgba(244,244,245,.94);--fill-bg:#fff1c2;--fill-ink:#7a5300;--star:#f5a524;--r:6px;--r-sm:4px;--r-btn:6px;--display:"Oswald","Arial Narrow",sans-serif;--body:"Inter",system-ui,sans-serif;--h-weight:700;--h3-weight:600;--h-ls:-0.01em;--h-case:uppercase;--logo-weight:800;--logo-ls:0;--logo-case:uppercase;color-scheme:light}
 
 *{box-sizing:border-box}
@@ -158,14 +158,46 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rcard small{color:var(--muted)}
 .about-p{max-width:46em;color:var(--ink-2);font-size:1.02rem}
 
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);pointer-events:none}
+.hero .in{position:relative}
+.card{position:relative;padding:24px 22px 20px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);margin-bottom:4px}
+.card .ic svg{width:22px;height:22px;fill:var(--accent-text)}
+.card .n{display:none}
+.card .price{font-weight:600;color:var(--accent-text)}
+#services .grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){#services .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){#services .grid{grid-template-columns:1fr}}
+.gal{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){.gal{grid-template-columns:1fr 1fr}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media (max-width:760px){.why{grid-template-columns:1fr}}
+.why .w{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.why .w b{display:block;font:var(--h-weight) 1.5rem/1.1 var(--display);color:var(--accent-text);margin-bottom:6px}
+.why .w span{color:var(--ink-2);font-size:.95rem}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:24px}}
+.quote{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:22px 24px}
+.quote p{margin:0;font-size:1.05rem;color:var(--ink-2)}
+.quote small{display:block;margin-top:10px;color:var(--muted)}
+.tool .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:520px){.tool .row3{grid-template-columns:1fr}}
+.tool .intro{margin:0;color:var(--muted);font-size:.92rem}
+.band .tool{border-top:5px solid var(--accent)}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.card,.card:hover{transition:none;transform:none}}
+
 </style>
 </head>
 <body>
-<div class="demo"><b>Демо-концепт сайту</b> для Керамист · ціни та деталі, позначені кольором, заповнимо разом з вами</div>
+<div class="demo"><b>Демо-версія сайту</b> для Керамист</div>
 <header>
  <div class="in">
   <a class="logo" href="#top"><span class="mark" aria-hidden="true">К</span><span><b>Керамист</b><small>Запоріжжя</small></span></a>
-  <nav aria-label="Розділи"><a href="#services">Послуги</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav>
+  <nav aria-label="Розділи"><a href="#order">Запис</a><a href="#services">Послуги</a><a href="#about">Про нас</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav>
   <a class="hphone" href="tel:+380954868855">095 486 88 55</a>
   <a class="btn" href="#contacts">Записатися</a>
  </div>
@@ -175,7 +207,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div class="in">
   <div>
    <div class="eyebrow">Керамист · Запоріжжя</div>
-   <h1>Ваше авто — <em>як нове</em></h1>
+   <h1>Мийка, хімчистка <em>і підготовка до продажу</em></h1>
    <p class="lead">Автомийка «Кераміст»: автоматична й ручна мийка, хімчистка салону, ремонт і фарбування дисків, підготовка авто до продажу. На території є кафе зі стравами й напоями.</p>
    <div class="cta"><a class="btn" href="#contacts">Записатися</a><a class="btn alt" href="tel:+380954868855">Подзвонити</a></div>
    <div class="facts"><div><b>4.3★</b>10 відгуків на ТОП-20</div><div><b>08:00–19:00</b>графік роботи</div><div><b>Запоріжжя</b>бульвар Винтера, 7б</div></div>
@@ -183,24 +215,40 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="rcard"><div class="rnum">4.3<span>★</span></div><div class="rmeta">10 відгуків на ТОП-20</div><blockquote>«Алена Ивановна Компания Ilosos-Service тел.80938757391 Прием заявок круглосуточно! Консультация специалиста бесплатно! Ассенизатор - Илосос выкачка сливных и выгребных ям , длина рукава для всасывания канализации = 70 м…»</blockquote><small>Відгук на ТОП-20 · 10.03.2025</small></div>
  </div>
 </section>
-<section class="band">
+<section id="order" class="band">
  <div class="in split">
   <div>
-   <div class="eyebrow">Про нас</div>
-   <h2>Чому нам довіряють авто</h2>
-   <p class="sub" style="margin-top:14px">Автомийка «Кераміст»: автоматична й ручна мийка, хімчистка салону, ремонт і фарбування дисків, підготовка авто до продажу. На території є кафе зі стравами й напоями.</p>
-   <ol class="steps"><li><div><b>Залиште заявку</b><span>Через форму на сайті або телефоном.</span></div></li><li><div><b>Ми передзвонимо</b><span>Уточнимо деталі й підберемо зручний час.</span></div></li><li><div><b>Приходьте</b><span>Чекаємо на вас за адресою нижче.</span></div></li></ol>
+   <div class="eyebrow">Онлайн</div>
+   <h2>Запис на обслуговування</h2>
+   <p class="sub" style="margin-top:14px">Вкажіть тип авто й послугу — ми назвемо вартість і підберемо час без черги.</p>
+   <ol class="steps"><li><div><b>Заповніть форму</b><span>Кілька полів — менше хвилини.</span></div></li><li><div><b>Ми звʼяжемося</b><span>Уточнимо деталі й вартість.</span></div></li><li><div><b>Готово</b><span>Приходьте у зручний час.</span></div></li></ol>
   </div>
-  <div class="tool"><h3 style="font-weight:600">«Алена Ивановна Компания Ilosos-Service тел.80938757391 Прием заявок круглосуточно! Консультация специалиста бесплатно! Ассенизатор - Илосос выкачка сливных и выгребных ям , длина рукава для всасывания канализации = 70 м . Чистка септиков автономных очистных…»</h3><p class="note">Відгук клієнта на ТОП-20</p><a class="btn" href="#contacts">Записатися</a></div>
+  <form class="tool" id="toolf" novalidate data-title="Запис на обслуговування" data-ok="Дякуємо! Ми передзвонимо, щоб назвати вартість і підтвердити час.">
+   <h3>Запис на обслуговування</h3>
+   <p class="intro">Вкажіть тип авто й послугу — ми назвемо вартість і підберемо час без черги.</p>
+   <div class="row"><label>Тип авто<select data-k="Тип авто" id="t_car"><option>Легкове</option><option>Кросовер</option><option>Позашляховик / мінівен</option></select></label><label>Послуга<select data-k="Послуга" id="t_service"><option>Ручна мийка</option><option>Автоматична мийка</option><option>Хімчистка салону</option><option>Ремонт і фарбування дисків</option><option>Підготовка до продажу</option><option>Кафе</option><option>Інше</option></select></label></div><div class="row"><label>Дата<input data-k="Дата" id="t_date" type="date"></label><label>Час<input data-k="Час" id="t_time" type="time"></label></div>
+   <div class="row"><label>Імʼя<input id="t_name" autocomplete="name" placeholder="Як до вас звертатися"></label><label>Телефон<input id="t_phone" type="tel" autocomplete="tel" placeholder="+38 0__ ___ __ __"></label></div>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn" type="submit">Записатися</button>
+   <p class="note" id="t_ok" hidden></p>
+  </form>
  </div>
 </section>
 <section id="services">
  <div class="in">
-  <div class="head"><div><div class="eyebrow">Послуги</div><h2>Послуги</h2></div><p class="sub">Повний перелік і ціни уточнюйте телефоном або через форму.</p></div>
-  <div class="grid"><div class="card"><div class="n">01</div><h3>Ручна мийка</h3><p></p><div class="price"><span class="fill">ціна</span></div></div><div class="card"><div class="n">02</div><h3>Хімчистка салону</h3><p></p><div class="price"><span class="fill">ціна</span></div></div><div class="card"><div class="n">03</div><h3>Фарбування дисків</h3><p></p><div class="price"><span class="fill">ціна</span></div></div><div class="card"><div class="n">04</div><h3>Підготовка авто до продажу</h3><p></p><div class="price"><span class="fill">ціна</span></div></div></div>
+  <div class="head"><div><div class="eyebrow">Послуги</div><h2>Послуги</h2></div><p class="sub">Точну вартість назвемо після короткої консультації.</p></div>
+  <div class="grid"><div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></div><div class="n">01</div><h3>Ручна мийка</h3><p>Дбайливо й ретельно.</p><div class="price">Ціна — за запитом</div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></div><div class="n">02</div><h3>Автоматична мийка</h3><p>Швидко, коли поспішаєте.</p><div class="price">Ціна — за запитом</div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></div><div class="n">03</div><h3>Хімчистка салону</h3><p>Глибоке очищення салону.</p><div class="price">Ціна — за запитом</div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></div><div class="n">04</div><h3>Ремонт і фарбування дисків</h3><p>Диски як нові.</p><div class="price">Ціна — за запитом</div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></div><div class="n">05</div><h3>Підготовка до продажу</h3><p>Авто, яке хочеться купити.</p><div class="price">Ціна — за запитом</div></div><div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7z"/></svg></div><div class="n">06</div><h3>Кафе</h3><p>Їжа й напої, поки миють авто.</p><div class="price">Ціна — за запитом</div></div></div>
  </div>
 </section>
-
+<section id="about" style="padding-top:0">
+ <div class="in">
+  <div class="about-grid">
+   <div><div class="eyebrow">Чому ми</div><h2>Чому нам довіряють авто</h2><p class="about-p" style="margin-top:14px">Автомийка «Кераміст»: автоматична й ручна мийка, хімчистка салону, ремонт і фарбування дисків, підготовка авто до продажу. На території є кафе зі стравами й напоями.</p></div>
+   <div class="quote"><p>«Алена Ивановна Компания Ilosos-Service тел.80938757391 Прием заявок круглосуточно! Консультация специалиста бесплатно! Ассенизатор - Илосос выкачка сливных и выгребных ям , длина рукава для всасывания канализации = 70 м . Чистка септиков автономных очистных…»</p><small>Відгук клієнта на ТОП-20</small></div>
+  </div>
+  <div class="why"><div class="w"><b>Щодня</b><span>з 8:00 до 19:00</span></div><div class="w"><b>Ручна й автоматична</b><span>мийка на вибір</span></div><div class="w"><b>Кафе на території</b><span>поки миють авто</span></div></div>
+ </div>
+</section>
 
 <section id="reviews" style="padding-top:0">
  <div class="in">
@@ -212,7 +260,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="faq" style="padding-top:0">
  <div class="in split" style="align-items:start">
   <div><div class="eyebrow">Питання</div><h2>Часті питання</h2></div>
-  <div><details open><summary>Скільки триває робота?</summary><p>Залежить від послуги — точний час назвемо при записі.</p></details><details><summary>Скільки коштує?</summary><p>Ціни — <span class="fill">додамо ваш прайс</span>.</p></details><details><summary>Чи потрібен запис?</summary><p>Краще записатися заздалегідь — так не доведеться чекати.</p></details></div>
+  <div><details open><summary>Чи потрібен запис?</summary><p>Можна без запису, але із записом — без черги.</p></details><details><summary>Скільки коштує?</summary><p>Залежить від класу авто й послуги.</p></details><details><summary>Чи можна почекати на місці?</summary><p>Так, на території є кафе.</p></details></div>
  </div>
 </section>
 <section id="contacts" class="contact">
@@ -224,17 +272,17 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <div class="cinfo">
     <div><small>Телефон</small><a href="tel:+380954868855">095 486 88 55</a></div>
     <div><small>Адреса</small><a href="https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D1%81%D1%82%20%D0%97%D0%B0%D0%BF%D0%BE%D1%80%D0%BE%D0%B6%D1%8C%D0%B5%2C%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%20%D0%92%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B0%2C%207%D0%B1%20%D0%97%D0%B0%D0%BF%D0%BE%D1%80%D1%96%D0%B6%D0%B6%D1%8F" target="_blank" rel="noopener">Запорожье, бульвар Винтера, 7б</a></div>
-    <div><small>Графік</small><span>08:00–19:00</span><span style="font-weight:500;font-size:.9rem;color:var(--muted)">Робочі дні: <span class="fill">уточнити</span></span></div>
+    <div><small>Графік</small><span>08:00–19:00</span></div>
     
    </div>
   </div>
   <form class="f" novalidate>
    <label>Ім'я<input name="name" id="name" autocomplete="name" placeholder="Як до вас звертатися"></label>
    <label>Телефон<input name="phone" id="phone" type="tel" autocomplete="tel" placeholder="+38 0__ ___ __ __"></label>
-   <label class="full">Послуга<select name="topic" id="topic"><option>Ручна мийка</option><option>Хімчистка салону</option><option>Фарбування дисків</option><option>Підготовка авто до продажу</option><option>Інше</option></select></label>
-   <label class="full">Коментар<textarea name="msg" id="msg" placeholder="Марка й модель авто, зручний час"></textarea></label>
+   <label class="full">Що цікавить<select name="topic" id="topic"><option>Ручна мийка</option><option>Автоматична мийка</option><option>Хімчистка салону</option><option>Ремонт і фарбування дисків</option><option>Підготовка до продажу</option><option>Кафе</option><option>Інше</option></select></label>
+   <label class="full">Коментар<textarea name="msg" id="msg" placeholder="Коротко опишіть, що потрібно"></textarea></label>
    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-   <div class="full"><button class="btn" type="submit">Записатися</button></div>
+   <div class="full"><button class="btn" type="submit">Надіслати</button></div>
    <div class="ok" hidden>Дякуємо! Це демо-версія, тож заявка нікуди не надсилається. На робочому сайті вона одразу прийде вам у Telegram.</div>
   </form>
  </div>
@@ -272,6 +320,24 @@ var SITE_FORMS=(function(){
  return {send:send,phoneOk:phoneOk};
 })();
 
+
+(function(){var f=document.getElementById('toolf');if(!f)return;
+ var t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());var today=t.toISOString().slice(0,10);
+ f.querySelectorAll('input[type=date]').forEach(function(d){d.value=today;d.min=today});
+ f.querySelectorAll('input[type=time]').forEach(function(d){if(!d.value)d.value='12:00'});
+ f.addEventListener('submit',function(e){e.preventDefault();var p=document.getElementById('t_phone');if(!SITE_FORMS.phoneOk(p))return;
+  var parts=[];f.querySelectorAll('[data-k]').forEach(function(el){if(el.value)parts.push(el.getAttribute('data-k')+': '+el.value)});
+  var ok=document.getElementById('t_ok');
+  SITE_FORMS.send(f,{type:'request',name:document.getElementById('t_name').value.trim(),phone:p.value.trim(),topic:f.getAttribute('data-title'),message:parts.join('\n')},ok,FORM_URL?f.getAttribute('data-ok'):null);
+  if(!FORM_URL){ok.textContent='Це демо-версія: заявка нікуди не надсилається. На робочому сайті вона одразу прийде вам у Telegram.'}
+ });
+})();
+
+(function(){if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js');
+ var els=document.querySelectorAll('section .head,.card,.rev,.gal img,details,.why .w,.quote,.band .tool,.band .steps');
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+ els.forEach(function(el,i){var r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+})();
 
 </script>
 </body>
