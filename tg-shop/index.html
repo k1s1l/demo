@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ROOM 13 — магазин одягу в Telegram</title>
+<meta name="description" content="Демо-шаблон: магазин одягу, який працює як сайт і як міні-апп у Telegram. Каталог, розміри, кошик, замовлення в Telegram.">
+<meta property="og:title" content="ROOM 13 — магазин одягу в Telegram">
+<meta property="og:description" content="Каталог, кошик і замовлення в один клік — прямо в Telegram.">
+<meta property="og:image" content="https://k1s1l.github.io/demo/tg-shop/og.jpg">
+<meta name="theme-color" content="#0f0f12">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--ink:#101012;--ink2:#55565c;--mut:#8b8c92;--line:#e6e6e2;--acc:#ff4d1f;--acc-ink:#fff;--chip:#ececea;--r:20px;--sh:0 10px 30px -16px rgba(0,0,0,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0f12;--card:#1a1a1f;--ink:#f3f3f5;--ink2:#b6b7be;--mut:#80818a;--line:#2a2a31;--chip:#24242b;--sh:0 10px 30px -16px rgba(0,0,0,.7)}}
+:root[data-theme=dark]{--bg:#0f0f12;--card:#1a1a1f;--ink:#f3f3f5;--ink2:#b6b7be;--mut:#80818a;--line:#2a2a31;--chip:#24242b;--sh:0 10px 30px -16px rgba(0,0,0,.7)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+.demo{background:var(--acc);color:#fff;text-align:center;font-size:.78rem;padding:6px 12px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;height:62px}
+.logo{font-family:Unbounded;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap}.logo b{color:var(--acc)}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:14px;padding:0 12px;height:42px;min-width:0}
+.search input{flex:1;border:0;background:none;outline:none;min-width:0}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--chip);display:grid;place-items:center;flex-shrink:0}
+.badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.badge[hidden]{display:none}
+.hero{padding:22px 0 6px}
+.hero h1{font-family:Unbounded;font-size:clamp(1.6rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--ink2);margin-top:8px;max-width:560px}
+.perks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.perk{font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:9px 16px;border-radius:999px;background:var(--chip);font-weight:700;font-size:.9rem;white-space:nowrap;transition:.15s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 0 14px;flex-wrap:wrap}
+.sizes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.sizes::-webkit-scrollbar{display:none}
+.sz{flex-shrink:0;min-width:40px;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:.82rem;background:var(--card)}
+.sz[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sort{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-weight:700;font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:110px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.ph{position:relative;aspect-ratio:1/1.08;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:10px;top:10px;background:var(--acc);color:#fff;font-size:.7rem;font-weight:800;padding:4px 8px;border-radius:8px}
+.tag.dark{background:#101012}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.info .nm{font-weight:700;font-size:.92rem;line-height:1.25}
+.info .meta{color:var(--mut);font-size:.76rem}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:6px}
+.price b{font-size:1.02rem}.price s{color:var(--mut);font-size:.8rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+@media (min-width:900px){.sheet{left:50%;right:auto;width:720px;margin-left:-360px;bottom:4vh;border-radius:24px;max-height:88vh;padding-bottom:24px}}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 4px}
+.close{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--chip);font-size:1.2rem;z-index:2}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:8px 16px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 82%;max-width:420px;aspect-ratio:1;border-radius:18px;scroll-snap-align:center;object-fit:cover}
+.pd{padding:8px 16px}
+.pd h2{font-family:Unbounded;font-size:1.3rem;line-height:1.15;letter-spacing:-.02em}
+.pd .price b{font-size:1.4rem}
+.lbl{font-weight:800;font-size:.85rem;margin:16px 0 8px;display:flex;justify-content:space-between}
+.lbl a{color:var(--mut);font-weight:600;text-decoration:underline;cursor:pointer}
+.pd .sizes{flex-wrap:wrap}
+.pd .sz{min-width:50px;height:42px;font-size:.9rem}
+.sz:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.desc{color:var(--ink2);font-size:.92rem}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.8rem;color:var(--ink2)}.feat b{display:block;color:var(--ink);font-size:.85rem}
+.err{color:#e03131;font-size:.85rem;min-height:1.2em;margin-top:8px}
+/* bottom action bar (browser) */
+.act{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;gap:10px;transform:translateY(calc(100% + 40px));transition:transform .25s}
+.act.on{transform:none}
+@media (min-width:900px){.act{left:50%;right:auto;width:720px;margin-left:-360px;border-radius:18px;bottom:16px;border:1px solid var(--line)}}
+.btn{flex:1;height:52px;border-radius:16px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:var(--chip);color:var(--ink);flex:0 0 auto;padding:0 18px}
+body.tg .act{display:none}
+/* cart */
+.line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:72px;height:72px;border-radius:14px;object-fit:cover;flex-shrink:0}
+.line .t{flex:1;min-width:0}.line .t b{display:block;font-size:.92rem}.line .t span{color:var(--mut);font-size:.8rem}
+.qty{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:12px;padding:4px}
+.qty button{width:28px;height:28px;border-radius:9px;background:var(--card);font-weight:800}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;padding:14px 0}
+.in{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;outline:none}
+.in:focus{border-color:var(--ink)}
+textarea.in{height:76px;padding:12px 14px;resize:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:grid;gap:8px}
+.opt label{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:.9rem;cursor:pointer}
+.opt input{accent-color:var(--acc);width:18px;height:18px}
+.opt label small{display:block;color:var(--mut);font-weight:600}
+.fs{display:grid;gap:8px}
+.done{text-align:center;padding:30px 16px 10px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:2.2rem;margin:0 auto 14px}
+.done h2{font-family:Unbounded;font-size:1.3rem}
+.done p{color:var(--ink2);margin-top:6px}
+.tgn{margin:20px auto 0;max-width:360px;text-align:left;background:#17212b;color:#e9eef4;border-radius:16px;padding:14px 16px;font-size:.84rem;white-space:pre-line;line-height:1.45}
+.tgn small{display:block;color:#7f91a4;margin-bottom:6px}.tgn b{color:#6ab3f3}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:.88rem;opacity:0;transition:.25s;z-index:70;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:0 16px 120px}
+footer a{color:inherit}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">Демо-шаблон магазину · працює як сайт і як міні-апп у Telegram</div>
+<header><div class="wrap top">
+  <div class="logo" id="logo">ROOM<b>13</b></div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Пошук: худі, карго, кросівки…" autocomplete="off"></label>
+  <button class="icon-btn" id="cartBtn" aria-label="Кошик"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="badge" id="cnt" hidden>0</span></button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Новий дроп <em>щотижня</em></h1>
+    <p id="tagline">Streetwear у наявності та під замовлення. Обирайте розмір, оформлюйте за хвилину — менеджер підтвердить у Telegram.</p>
+    <div class="perks" id="perks"></div>
+  </section>
+  <nav class="cats" id="cats"></nav>
+  <div class="bar"><div class="sizes" id="sizes"></div>
+    <select class="sort" id="sort" aria-label="Сортування"><option value="new">Спершу нові</option><option value="asc">Дешевші</option><option value="desc">Дорожчі</option></select></div>
+  <section class="grid" id="grid"></section>
+</main>
+<footer id="foot"></footer>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><button class="close" id="x" aria-label="Закрити">×</button><div id="sheetBody"></div></section>
+<div class="act" id="act"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== НАЛАШТУВАННЯ МАГАЗИНУ =====================
+   Під нового клієнта міняється лише цей блок: назва, менеджер, канал,
+   доставка й товари. Фото — шлях до файлу (img/...) або згенероване демо. */
+const STORE = {
+  name: 'ROOM 13',
+  manager: 'room13_manager',          // @юзернейм менеджера (без @)
+  channel: 'room13_store',            // канал магазину
+  formUrl: '',                        // адреса Apps Script для заявок у Telegram; порожньо — демо-режим
+  perks: ['⚡ Доставка 1–2 дні', '📦 Нова пошта по Україні', '🔁 Обмін розміру', '💬 Відповідаємо за 10 хв'],
+  categories: [['all','Усе'],['shoes','Взуття'],['hoodie','Худі'],['pants','Штани'],['jackets','Куртки'],['acc','Аксесуари']],
+  sizeGuide: 'S — 165–172 см · M — 172–178 · L — 178–184 · XL — 184–190. Сумніваєтесь — напишіть менеджеру, підберемо.',
+};
+// [id, категорія, назва, ціна, стара ціна, розміри, яких немає, тег, кольори, вид, опис]
+const P = [
+ [1,'jackets','Пуховик Puffer Oversize',3999,null,['S','M','L','XL'],['XL'],'Новинка',['#2d2f36','#6b7f5d','#c9c3b6'],'puffer','Обʼємний пуховик з високим коміром і капюшоном. Тепло до −20°, водовідштовхувальне покриття.'],
+ [2,'hoodie','Худі Heavy Basic',1599,1899,['S','M','L','XL'],[],'-15%',['#8d8f94','#1d1e22','#d9d2c3'],'hoodie','Щільний футер 420 г/м², вільний крій, подвійний капюшон. Не розтягується після прання.'],
+ [3,'shoes','Кросівки Runner 01',2899,null,['40','41','42','43','44','45'],['40','45'],null,['#e9e7e1','#1d1e22','#3f5f8a'],'sneaker','Легкі кросівки на кожен день: дихаюча сітка, амортизуюча підошва, рефлективні вставки.'],
+ [4,'pants','Карго Wide Leg',1499,null,['S','M','L','XL'],[],'Хіт',['#5a5d4b','#1d1e22','#a89f8a'],'pants','Широкі карго з шістьма кишенями й регульованим низом. Щільна бавовна з еластаном.'],
+ [5,'acc','Шапка Rib Knit',499,null,['one'],[],null,['#1d1e22','#b8432f','#8d8f94'],'beanie','Мʼяка шапка в рубчик з відворотом. 50% вовна — тепло без колючості.'],
+ [6,'hoodie','Худі на блискавці Zip',1899,null,['S','M','L','XL'],['S'],null,['#1d1e22','#4b5b70','#d9d2c3'],'hoodie','Худі на двосторонній блискавці з кишенями-кенгуру. Вільний крій, мʼякий начос.'],
+ [7,'shoes','Кеди Court Low',2199,null,['40','41','42','43','44'],[],'Новинка',['#f1efe9','#1d1e22','#7a2f2f'],'sneaker','Класичні низькі кеди з натуральної шкіри. Пасують і до карго, і до джинсів.'],
+ [8,'pants','Джогери Fleece',1299,null,['S','M','L','XL'],[],null,['#8d8f94','#1d1e22','#3d4a3a'],'pants','Теплі джогери на флісі з манжетами та кишенею на блискавці.'],
+ [9,'jackets','Вітровка Shell',2299,2699,['M','L','XL'],[],'-15%',['#3f5f8a','#1d1e22','#c96b2c'],'puffer','Легка вітровка з мембраною: не продуває, не промокає під дощем. Складається в кишеню.'],
+ [10,'acc','Кепка Six Panel',599,null,['one'],[],null,['#1d1e22','#d9d2c3','#3d4a3a'],'cap','Кепка з вигнутим козирком і регульованим ремінцем. Бавовна, вишитий логотип магазину.'],
+ [11,'shoes','Черевики Trail High',3499,null,['41','42','43','44'],['41'],'Останні',['#6a4b32','#1d1e22','#5a5d4b'],'boot','Високі черевики з протекторною підошвою. Тримають ногу, не промокають у сльоту.'],
+ [12,'acc','Шопер Canvas',699,null,['one'],[],null,['#d9d2c3','#1d1e22','#6b7f5d'],'bag','Міцний шопер з товстого канвасу: влазить ноутбук 15″, є внутрішня кишеня.'],
+];
+/* ================================================================= */
+
+const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+const $ = (s, r) => (r || document).querySelector(s);
+const fmt = n => n.toLocaleString('uk-UA').replace(/ /g, ' ') + ' грн';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- демо-ілюстрації товарів (SVG), без чужих логотипів ---------- */
+const BGS = ['#e9e6df', '#dde3e8', '#e7e1ea'];
+function shape(kind, c, back) {
+  const s = 'stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-linejoin="round"';
+  const sh = 'fill="rgba(0,0,0,.12)"';
+  switch (kind) {
+    case 'hoodie': return `<path d="M110 70c10-28 70-28 80 0l46 22 24 108-34 8-10-56v120H84V152l-10 56-34-8 24-108z" fill="${c}" ${s}/>
+      <path d="M118 72c6 30 58 30 64 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="5"/>${back ? '' : `<path d="M118 196h64l-6 40h-52z" ${sh}/><path d="M142 98v34M158 98v34" stroke="rgba(255,255,255,.7)" stroke-width="3"/>`}<path d="M84 262h132" stroke="rgba(0,0,0,.15)" stroke-width="8"/>`;
+    case 'puffer': return `<path d="M108 62c12-26 72-26 84 0l52 24 22 112-38 10-8-50v124H80V158l-8 50-38-10 22-112z" fill="${c}" ${s}/>
+      ${[104, 138, 172, 206, 240].map(y => `<path d="M82 ${y}q68 12 136 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/>`).join('')}
+      ${back ? '' : '<path d="M150 70v200" stroke="rgba(0,0,0,.3)" stroke-width="4"/>'}<path d="M112 64c8 22 68 22 76 0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="6"/>`;
+    case 'pants': return `<path d="M96 52h108l18 220h-56l-16-150-16 150H78z" fill="${c}" ${s}/><path d="M96 66h108" stroke="rgba(0,0,0,.2)" stroke-width="10"/>
+      ${back ? '<path d="M110 90h30v24h-30zM160 90h30v24h-30z" fill="rgba(0,0,0,.12)"/>' : '<path d="M86 150h34v40H90zM180 150h34l-4 40h-30z" fill="rgba(0,0,0,.12)"/><path d="M150 66v56" stroke="rgba(0,0,0,.25)" stroke-width="3"/>'}`;
+    case 'sneaker': return `<path d="M48 204c-3-26 4-48 22-56l30-8c10-20 26-32 46-28l16 10c24 18 60 34 88 44 16 6 22 22 18 38z" fill="${c}" ${s}/>
+      <path d="M40 204h232c4 14-2 26-16 28H58c-14-2-20-12-18-28z" fill="#f7f6f2" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+      <path d="M40 216h232" stroke="rgba(0,0,0,.1)" stroke-width="3"/><path d="M52 160c8-6 22-10 40-12" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="4"/>
+      <path d="M214 168c14 6 34 12 46 22" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="4"/>
+      ${back ? '<path d="M50 168h22v30H50z" fill="rgba(0,0,0,.14)"/>' : '<path d="M128 128l10 12M142 122l10 12M156 118l10 12M170 124l10 12" stroke="rgba(255,255,255,.85)" stroke-width="4" stroke-linecap="round"/><path d="M96 190q64-30 134-4" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="6" stroke-linecap="round"/>'}`;
+    case 'boot': return `<path d="M96 60h70l6 110c30 8 74 18 88 34 10 12 6 30-10 30H90c-8 0-10-6-10-14z" fill="${c}" ${s}/>
+      <path d="M80 220h184c2 14-4 24-16 24H92c-10 0-14-10-12-24z" fill="#1d1e22"/>${back ? '' : '<path d="M120 80l26 10M120 102l26 10M120 124l26 10M120 146l26 10" stroke="rgba(255,255,255,.6)" stroke-width="4" stroke-linecap="round"/>'}`;
+    case 'beanie': return `<path d="M76 180c0-70 34-108 74-108s74 38 74 108z" fill="${c}" ${s}/>
+      ${[100, 124, 150, 176, 200].map(x => `<path d="M${x} 96v84" stroke="rgba(0,0,0,.12)" stroke-width="4"/>`).join('')}
+      <rect x="66" y="172" width="168" height="56" rx="14" fill="${c}" ${s}/><path d="M66 190h168M66 210h168" stroke="rgba(0,0,0,.12)" stroke-width="3"/>${back ? '' : '<rect x="132" y="186" width="36" height="22" rx="3" fill="rgba(255,255,255,.85)"/>'}`;
+    case 'cap': return `<path d="M70 170c0-56 36-90 80-90s80 34 80 90z" fill="${c}" ${s}/><path d="M150 80v90M108 92l20 78M192 92l-20 78" stroke="rgba(0,0,0,.14)" stroke-width="3"/>
+      <path d="M70 168c40-8 120-8 160 0 30 6 52 22 44 32-60-14-150-16-204-6z" fill="${c}" ${s}/>${back ? '' : '<path d="M128 126h44" stroke="rgba(255,255,255,.8)" stroke-width="6" stroke-linecap="round"/>'}<circle cx="150" cy="80" r="6" fill="rgba(0,0,0,.2)"/>`;
+    case 'bag': return `<path d="M112 96c0-44 76-44 76 0" fill="none" stroke="${c}" stroke-width="12"/><path d="M112 96c0-44 76-44 76 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="12"/>
+      <path d="M78 100h144l10 160H68z" fill="${c}" ${s}/>${back ? '' : '<rect x="120" y="150" width="60" height="44" rx="6" fill="rgba(255,255,255,.8)"/>'}`;
+  }
+}
+function art(kind, c, v = 0) {
+  const bg = BGS[v % BGS.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="${bg}"/><ellipse cx="150" cy="276" rx="110" ry="10" fill="rgba(0,0,0,.08)"/>${shape(kind, c, v === 1)}</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const products = P.map(([id, cat, name, price, old, sizes, out, tag, colors, kind, desc]) => ({ id, cat, name, price, old, sizes, out, tag, colors, kind, desc,
+  photos: [art(kind, colors[0], 0), art(kind, colors[0], 1), art(kind, colors[1], 2), art(kind, colors[2], 0)] }));
+
+/* ---------- стан ---------- */
+let state = { cat: 'all', size: null, q: '', sort: 'new' };
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('cart13') || '[]') } catch (e) {}
+const save = () => { try { localStorage.setItem('cart13', JSON.stringify(cart)) } catch (e) {} };
+const cartCount = () => cart.reduce((s, l) => s + l.qty, 0);
+const cartSum = () => cart.reduce((s, l) => s + l.qty * products.find(p => p.id === l.id).price, 0);
+
+/* ---------- Telegram ---------- */
+if (tg) {
+  document.body.classList.add('tg');
+  tg.ready(); tg.expand();
+  const dark = tg.colorScheme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  try { tg.setHeaderColor(dark ? '#0f0f12' : '#f4f4f2'); tg.setBackgroundColor(dark ? '#0f0f12' : '#f4f4f2') } catch (e) {}
+  $('#demo').hidden = true;
+}
+const haptic = t => { try { tg && tg.HapticFeedback.impactOccurred(t || 'light') } catch (e) {} };
+
+/* ---------- рендер каталогу ---------- */
+$('#logo').innerHTML = esc(STORE.name).replace(/(\d+)$/, '<b>$1</b>');
+$('#perks').innerHTML = STORE.perks.map(p => `<span class="perk">${esc(p)}</span>`).join('');
+$('#foot').innerHTML = `${esc(STORE.name)} · Питання: <a href="https://t.me/${STORE.manager}">@${STORE.manager}</a> · <a href="https://t.me/${STORE.channel}">Наш канал</a>`;
+$('#cats').innerHTML = STORE.categories.map(([k, n]) => `<button class="chip" data-c="${k}" aria-pressed="${k === 'all'}">${n}</button>`).join('');
+$('#cats').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; state.cat = b.dataset.c; state.size = null; haptic(); render() };
+$('#q').oninput = e => { state.q = e.target.value.trim().toLowerCase(); render() };
+$('#sort').onchange = e => { state.sort = e.target.value; render() };
+
+function visible() {
+  let list = products.filter(p => (state.cat === 'all' || p.cat === state.cat) && (!state.q || p.name.toLowerCase().includes(state.q))
+    && (!state.size || (p.sizes.includes(state.size) && !p.out.includes(state.size))));
+  if (state.sort === 'asc') list.sort((a, b) => a.price - b.price);
+  if (state.sort === 'desc') list.sort((a, b) => b.price - a.price);
+  return list;
+}
+function render() {
+  document.querySelectorAll('#cats .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === state.cat));
+  const pool = products.filter(p => state.cat === 'all' || p.cat === state.cat);
+  const order = ['XS','S','M','L','XL','XXL'];
+  const sz = [...new Set(pool.flatMap(p => p.sizes))].filter(s => s !== 'one').sort((a, b) => (order.indexOf(a) + 1 || +a + 100) - (order.indexOf(b) + 1 || +b + 100));
+  $('#sizes').innerHTML = sz.length ? `<button class="sz" data-s="" aria-pressed="${!state.size}">Усі</button>` + sz.map(s => `<button class="sz" data-s="${s}" aria-pressed="${state.size === s}">${s}</button>`).join('') : '';
+  const list = visible();
+  $('#grid').innerHTML = list.length ? list.map(p => `<button class="card" data-id="${p.id}">
+      <div class="ph"><img src="${p.photos[0]}" alt="${esc(p.name)}" loading="lazy">${p.tag ? `<span class="tag ${p.tag === 'Новинка' ? 'dark' : ''}">${esc(p.tag)}</span>` : ''}</div>
+      <div class="info"><span class="nm">${esc(p.name)}</span><span class="meta">${p.sizes[0] === 'one' ? 'Один розмір' : 'Розміри: ' + p.sizes.filter(s => !p.out.includes(s)).join(' · ')}</span>
+      <div class="price"><b>${fmt(p.price)}</b>${p.old ? `<s>${fmt(p.old)}</s>` : ''}</div></div></button>`).join('')
+    : '<p class="empty">Нічого не знайшли. Спробуйте інший розмір або напишіть менеджеру — привеземо під замовлення.</p>';
+}
+$('#sizes').onclick = e => { const b = e.target.closest('.sz'); if (!b) return; state.size = b.dataset.s || null; haptic(); render() };
+$('#grid').onclick = e => { const c = e.target.closest('.card'); if (c) openProduct(+c.dataset.id) };
+
+/* ---------- шторка ---------- */
+let mode = null, sel = null, onMain = null;
+function openSheet(html, m) {
+  mode = m; $('#sheetBody').innerHTML = html; $('#sheet').scrollTop = 0;
+  $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow = 'hidden';
+  if (tg) { tg.BackButton.show() }
+}
+function closeSheet() {
+  $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow = ''; mode = null;
+  setAction(null); if (tg) tg.BackButton.hide();
+}
+$('#x').onclick = closeSheet; $('#scrim').onclick = closeSheet;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
+if (tg) tg.BackButton.onClick(() => mode === 'checkout' ? openCart() : closeSheet());
+
+/* головна кнопка: у Telegram — MainButton, у браузері — нижня панель */
+function setAction(label, fn, ghost) {
+  onMain = fn;
+  if (tg) {
+    if (!label) { tg.MainButton.hide(); return }
+    tg.MainButton.setParams({ text: label, color: '#ff4d1f', text_color: '#ffffff', is_visible: true, is_active: true });
+    return;
+  }
+  const a = $('#act');
+  if (!label) { a.classList.remove('on'); return }
+  a.innerHTML = (ghost ? `<button class="btn ghost" id="ghost">${ghost[0]}</button>` : '') + `<button class="btn" id="main">${label}</button>`;
+  a.classList.add('on');
+  $('#main').onclick = () => onMain && onMain();
+  if (ghost) $('#ghost').onclick = ghost[1];
+}
+if (tg) tg.MainButton.onClick(() => onMain && onMain());
+
+function openProduct(id) {
+  const p = products.find(x => x.id === id); sel = p.sizes[0] === 'one' ? 'one' : null;
+  openSheet(`<div class="gal">${p.photos.map((s, i) => `<img src="${s}" alt="${esc(p.name)} — фото ${i + 1}">`).join('')}</div>
+    <div class="pd"><h2>${esc(p.name)}</h2><div class="price"><b>${fmt(p.price)}</b>${p.old ? `<s>${fmt(p.old)}</s>` : ''}</div>
+    ${p.sizes[0] === 'one' ? '<div class="lbl">Розмір: один</div>' : `<div class="lbl">Розмір <a id="guide">Розмірна сітка</a></div>
+      <div class="sizes" id="psz">${p.sizes.map(s => `<button class="sz" data-s="${s}" ${p.out.includes(s) ? 'disabled' : ''} aria-pressed="false">${s}</button>`).join('')}</div>`}
+    <div class="err" id="perr"></div>
+    <p class="desc">${esc(p.desc)}</p>
+    <div class="feat"><div><b>Доставка 1–2 дні</b>Нова пошта по Україні</div><div><b>Обмін розміру</b>Протягом 14 днів</div><div><b>Оплата</b>Карта або накладений</div><div><b>Є питання?</b><a href="https://t.me/${STORE.manager}">@${STORE.manager}</a></div></div></div>`, 'product');
+  const box = $('#psz');
+  if (box) box.onclick = e => { const b = e.target.closest('.sz'); if (!b || b.disabled) return; sel = b.dataset.s; box.querySelectorAll('.sz').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#perr').textContent = ''; haptic() };
+  const g = $('#guide'); if (g) g.onclick = () => toast(STORE.sizeGuide, 5000);
+  setAction(`Додати в кошик · ${fmt(p.price)}`, () => {
+    if (!sel) { $('#perr').textContent = 'Оберіть розмір'; try { tg && tg.HapticFeedback.notificationOccurred('error') } catch (e) {} return }
+    const l = cart.find(x => x.id === p.id && x.size === sel); l ? l.qty++ : cart.push({ id: p.id, size: sel, qty: 1 });
+    save(); badge(); haptic('medium'); toast('Додано в кошик ✓'); closeSheet();
+  });
+}
+
+function badge() { const n = cartCount(), b = $('#cnt'); b.textContent = n; b.hidden = !n }
+$('#cartBtn').onclick = openCart;
+
+function openCart() {
+  if (!cart.length) {
+    openSheet(`<div class="pd done"><div class="ok" style="background:var(--chip);color:var(--ink)">🛍</div><h2>Кошик порожній</h2><p>Оберіть щось у каталозі — додамо за секунду.</p></div>`, 'cart');
+    setAction('До каталогу', closeSheet); return;
+  }
+  openSheet(`<div class="pd"><h2>Кошик</h2>${cart.map((l, i) => { const p = products.find(x => x.id === l.id); return `<div class="line"><img src="${p.photos[0]}" alt="">
+     <div class="t"><b>${esc(p.name)}</b><span>${l.size === 'one' ? 'Один розмір' : 'Розмір ' + l.size} · ${fmt(p.price)}</span></div>
+     <div class="qty"><button data-i="${i}" data-d="-1" aria-label="Менше">−</button><span>${l.qty}</span><button data-i="${i}" data-d="1" aria-label="Більше">+</button></div></div>` }).join('')}
+     <div class="tot"><span>Разом</span><span>${fmt(cartSum())}</span></div></div>`, 'cart');
+  $('#sheetBody').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; const l = cart[+b.dataset.i]; l.qty += +b.dataset.d; if (l.qty < 1) cart.splice(+b.dataset.i, 1); save(); badge(); haptic(); openCart() };
+  setAction(`Оформити · ${fmt(cartSum())}`, openCheckout, ['Ще', closeSheet]);
+}
+
+function openCheckout() {
+  const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  const nm = u ? [u.first_name, u.last_name].filter(Boolean).join(' ') : '';
+  openSheet(`<form class="pd fs" id="co" novalidate><h2>Оформлення</h2>
+    <div class="lbl">Контакти</div>
+    <input class="in" name="name" placeholder="Імʼя та прізвище" value="${esc(nm)}" autocomplete="name">
+    <input class="in" name="phone" type="tel" placeholder="Телефон +380…" autocomplete="tel">
+    <div class="lbl">Доставка</div>
+    <div class="opt"><label><input type="radio" name="del" value="np" checked><span>Нова пошта<small>1–2 дні, за тарифами перевізника</small></span></label>
+    <label><input type="radio" name="del" value="pick"><span>Самовивіз<small>Адресу надішле менеджер</small></span></label></div>
+    <div class="row2" id="np"><input class="in" name="city" placeholder="Місто"><input class="in" name="branch" placeholder="№ відділення"></div>
+    <div class="lbl">Оплата</div>
+    <div class="opt"><label><input type="radio" name="pay" value="card" checked><span>Переказ на картку<small>Реквізити надішле менеджер</small></span></label>
+    <label><input type="radio" name="pay" value="cod"><span>Накладений платіж<small>Оплата при отриманні</small></span></label></div>
+    <textarea class="in" name="comment" placeholder="Коментар (необовʼязково)"></textarea>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off">
+    <div class="err" id="cerr"></div>
+    <div class="tot"><span>До сплати</span><span>${fmt(cartSum())}</span></div></form>`, 'checkout');
+  const f = $('#co');
+  f.onchange = () => { $('#np').style.display = f.del.value === 'np' ? '' : 'none' };
+  setAction('Підтвердити замовлення', submit);
+}
+
+function submit() {
+  const f = $('#co'), er = $('#cerr'), ph = f.phone.value.replace(/\D/g, '');
+  if (f.website.value) return;
+  if (f.name.value.trim().length < 2) return (er.textContent = 'Вкажіть імʼя');
+  if (!/^(380\d{9}|0\d{9})$/.test(ph)) return (er.textContent = 'Перевірте номер телефону');
+  if (f.del.value === 'np' && (!f.city.value.trim() || !f.branch.value.trim())) return (er.textContent = 'Вкажіть місто й відділення');
+  er.textContent = '';
+  const id = 'R13-' + Math.floor(1000 + Math.random() * 9000);
+  const items = cart.map(l => { const p = products.find(x => x.id === l.id); return `• ${p.name} (${l.size === 'one' ? 'one' : l.size}) × ${l.qty} = ${fmt(p.price * l.qty)}` });
+  const u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+  const msg = `🛍 Нове замовлення ${id}\n${items.join('\n')}\nРазом: ${fmt(cartSum())}\n\n👤 ${f.name.value.trim()}, +${ph.length === 10 ? '38' + ph : ph}${u && u.username ? ' (@' + u.username + ')' : ''}\n📦 ${f.del.value === 'np' ? 'Нова пошта: ' + f.city.value.trim() + ', ' + f.branch.value.trim() : 'Самовивіз'}\n💳 ${f.pay.value === 'card' ? 'Переказ на картку' : 'Накладений платіж'}${f.comment.value.trim() ? '\n💬 ' + f.comment.value.trim() : ''}`;
+  const done = () => {
+    cart = []; save(); badge(); try { tg && tg.HapticFeedback.notificationOccurred('success') } catch (e) {}
+    openSheet(`<div class="pd done"><div class="ok">✓</div><h2>Замовлення ${id} прийнято!</h2><p>Менеджер напише вам у Telegram або зателефонує протягом 10–15 хвилин.</p>
+      <div class="tgn"><small>Так замовлення бачить менеджер у Telegram:</small>${esc(msg).replace(/^(🛍.*)$/m, '<b>$1</b>')}</div></div>`, 'done');
+    setAction('Повернутися до каталогу', closeSheet);
+  };
+  if (!STORE.formUrl) { done(); return }
+  fetch(STORE.formUrl, { method: 'POST', body: JSON.stringify({ type: 'order', name: f.name.value.trim(), phone: ph, message: msg, page: location.href }) })
+    .then(done, () => { er.textContent = 'Не вдалося надіслати. Напишіть, будь ласка, @' + STORE.manager });
+}
+
+let tt; function toast(t, ms) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), ms || 1600) }
+
+badge(); render();
+</script>
+</body>
+</html>
